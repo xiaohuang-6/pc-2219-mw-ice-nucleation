@@ -1,0 +1,264 @@
+{
+  "schema": "pc2219-audit/1",
+  "checked_by_calculation_count": 12,
+  "flagged_count": 6,
+  "manual_reading_only_count": 22,
+  "checked_by_calculation": [
+    {
+      "id": "AUD-01",
+      "source": "arXiv:1109.6837 p.9 (PNG verified)",
+      "description": "Reinhardt & Doye (2012) Ih-seed rate R = sqrt(Z^2)*rho_liq*f+*P(n_crit)",
+      "computed": 6.472522028931226e+31,
+      "printed": 6.5e+31,
+      "unit": "m^-3 s^-1",
+      "rel_diff": 0.004227380164426794,
+      "flag_threshold_rel": 0.02,
+      "flagged": false,
+      "note": "Verified superscript Z^2=0.000344 in rendered PNG (txtwrite dropped superscript 2); 0.42% rounding match."
+    },
+    {
+      "id": "AUD-02",
+      "source": "arXiv:1109.6837 p.6",
+      "description": "R&D12 Ih-fit surface coeff t2=3.45 implied gamma (rho_s=982 kg/m^3) vs printed 22.9 mJ/m^2",
+      "computed": 22.21545349932827,
+      "printed": 22.9,
+      "unit": "mJ/m^2",
+      "rel_diff": 0.02989286029134188,
+      "flag_threshold_rel": 0.02,
+      "flagged": true,
+      "note": "3.0% below printed 22.9 mJ/m^2 when using mW rho_s=982 kg/m^3 (938 kg/m^3 reproduces 22.9 mJ/m^2 verbatim); still far below Espinosa14 (29.6 mJ/m^2)."
+    },
+    {
+      "id": "AUD-03",
+      "source": "arXiv:1109.6837 p.6",
+      "description": "mW linear dmu(220K)/kB = (dH/kB)*(Tm-T)/Tm vs Gibbs-Helmholtz 118 K",
+      "computed": 126.07243636773887,
+      "printed": 118.0,
+      "unit": "K",
+      "rel_diff": 0.06841047769270232,
+      "flag_threshold_rel": 0.05,
+      "flagged": true,
+      "note": "Linear approximation exceeds Gibbs-Helmholtz by ~6.8% (consistent with R&D12 text quoting ~126 K)."
+    },
+    {
+      "id": "AUD-04",
+      "source": "arXiv:1611.06456 Sec. IID1 vs arXiv:1109.6837 p.9",
+      "description": "R&D12 Ih-seed vs Li11 FFS log10 ratio vs Sosso et al. summary 'around 5 orders'",
+      "computed": 6.480879079615337,
+      "printed": 5.0,
+      "unit": "decades",
+      "rel_diff": 0.29617581592306746,
+      "flag_threshold_rel": 0.15,
+      "flagged": true,
+      "note": "FG-Li11=4.083 dec and Ih-Li11=6.481 dec; 'around 5' compresses a 2.40-decade internal split."
+    },
+    {
+      "id": "AUD-05",
+      "source": "arXiv:1711.11086 Tab. II (PNG verified)",
+      "description": "Haji-Akbari (2018) jFFS-cFFS shift at 220 K vs 4.083-decade RD12(FG)-Li11 gap",
+      "computed": 0.2929,
+      "printed": 4.0829390709433,
+      "unit": "decades",
+      "rel_diff": 0.928262461204857,
+      "flag_threshold_rel": 0.1,
+      "flagged": true,
+      "note": "Refutes claiming jumpiness alone explains 220 K FFS-US gap: 220 K jFFS-cFFS is only +0.293 +/- 0.279 (1.05 sigma)."
+    },
+    {
+      "id": "AUD-06",
+      "source": "arXiv:1711.11086 Tab. II vs arXiv:1409.0953 Tab. II",
+      "description": "Same-author cFFS(2018) vs cFFS(2014) log10(R) at 220 K (expected 0 if converged)",
+      "computed": 1.4678,
+      "printed": 0.0,
+      "unit": "decades",
+      "rel_diff": 1.4678e+30,
+      "flag_threshold_rel": 0.5,
+      "flagged": true,
+      "note": "Statistically significant +1.468 +/- 0.263 decade shift (5.6 sigma) between two cFFS runs at 220 K."
+    },
+    {
+      "id": "AUD-07",
+      "source": "arXiv:1409.0953 Tab. II",
+      "description": "Haji-Akbari et al. (2014) bulk 220 K identity log10(Phi_0)+log10(P)=log10(R)",
+      "computed": 23.106499999999997,
+      "printed": 23.1065,
+      "unit": "decades",
+      "rel_diff": 1.537538648778699e-16,
+      "flag_threshold_rel": 0.0001,
+      "flagged": false,
+      "note": "Exact arithmetic match in Table II."
+    },
+    {
+      "id": "AUD-08",
+      "source": "arXiv:1411.6801 Tab. IV (PNG verified)",
+      "description": "Russo et al. (2014) 225 K CNT rate log10(Z*3.3e28*f+) - dG_c/ln(10) vs printed 22.58",
+      "computed": 22.57897640388192,
+      "printed": 22.58,
+      "unit": "decades",
+      "rel_diff": 4.533198042859005e-05,
+      "flag_threshold_rel": 0.02,
+      "flagged": false,
+      "note": "Matches printed 22.58 within rounding of Z, f+, rho_liq."
+    },
+    {
+      "id": "AUD-09",
+      "source": "arXiv:2402.13892 Tab. I & II",
+      "description": "Gispen et al. (2024) mW 235.0 K aCNT Table II NPT peak vs Table I 73.4 kBT",
+      "computed": 71.96402283672738,
+      "printed": 73.4,
+      "unit": "kBT",
+      "rel_diff": 0.019563721570471728,
+      "flag_threshold_rel": 0.02,
+      "flagged": false,
+      "note": "Exact quadratic peak from rounded 2-decimal Table II coefficients gives 71.964 kBT vs Table I 73.4 kBT (diff -1.436 kBT, 1.96%)."
+    },
+    {
+      "id": "AUD-10",
+      "source": "arXiv:1807.05551 Tab. I",
+      "description": "Cheng et al. (2018) 240 K mixed rate log10((1/vl)*Z*f+*exp(-G*/RT)) vs printed -0.5",
+      "computed": -0.44066468367172007,
+      "printed": -0.5,
+      "unit": "decades",
+      "rel_diff": 0.11867063265655986,
+      "flag_threshold_rel": 0.15,
+      "flagged": false,
+      "note": "Exact match to printed -0.5 (within rounding of G*=184(2) kJ/mol)."
+    },
+    {
+      "id": "AUD-11",
+      "source": "arXiv:1807.05551 p.4-7",
+      "description": "1D Ising stacking-disorder boost at 240 K N=550 (gsf=0.11 mJ/m^2) vs Cheng18 reported ~1.74 dec",
+      "computed": 2.0928929915493373,
+      "printed": 1.7411206706854887,
+      "unit": "decades",
+      "rel_diff": 0.20203787525269795,
+      "flag_threshold_rel": 0.25,
+      "flagged": false,
+      "note": "Simple spherical bilayer slice matches Cheng et al.'s -8 kJ/mol within ~0.3-0.5 dec (or slightly higher from finite thickness/gsf(T))."
+    },
+    {
+      "id": "AUD-12",
+      "source": "arXiv:1807.05551 Tab. I vs arXiv:1109.6837 p.9",
+      "description": "Cheng et al. (2018) 240 K mixed vs Li et al. (2011) FFS gap (catalogue staleness flag vs 0)",
+      "computed": 6.253884981616665,
+      "printed": 0.0,
+      "unit": "decades",
+      "rel_diff": 6.253884981616664e+30,
+      "flag_threshold_rel": 1.0,
+      "flagged": true,
+      "note": "Card source arXiv:1611.06456 predates 2018-2024 studies; 240 K gap is even larger (~6.25 decades) than the 220 K FG-Li11 gap."
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "source": "https://arxiv.org/abs/1611.06456",
+      "ref": "Sosso et al. (2016), Chem. Rev. 116, 7078-7116",
+      "scope": "Card source; v1 PDF opened and Sec. IID1 (lines 1293-1405) + Ref. 322/324/326/327 read."
+    },
+    {
+      "source": "https://doi.org/10.1039/c1cp22167a",
+      "ref": "Li, Donadio, Russo & Galli (2011), PCCP 13, 19807-19813",
+      "scope": "Crossref-verified DOI; primary rate values taken verbatim from quotes in arXiv:1109.6837 p.9 & arXiv:1711.11086 Fig. 5B (paywalled full PDF not redistributed/opened)."
+    },
+    {
+      "source": "https://arxiv.org/abs/1109.6837",
+      "ref": "Reinhardt & Doye (2012), J. Chem. Phys. 136, 054501 (DOI: 10.1063/1.3677192)",
+      "scope": "PDF opened; pages 4 and 9 visually inspected via Ghostscript PNG to confirm Z^2 notation and Fig. 2."
+    },
+    {
+      "source": "https://arxiv.org/abs/1306.5123",
+      "ref": "Reinhardt & Doye (2013), J. Chem. Phys. 139, 096102 (DOI: 10.1063/1.4819898)",
+      "scope": "PDF opened; checked TIP4P/2005 follow-up and citations to 2011/2012 papers."
+    },
+    {
+      "source": "https://arxiv.org/abs/1409.0953",
+      "ref": "Haji-Akbari, DeFever, Sarupria & Debenedetti (2014), PCCP 16, 25916-25927 (DOI: 10.1039/c4cp03948c)",
+      "scope": "PDF opened; Table I and Table II bulk/film mW FFS rates inspected."
+    },
+    {
+      "source": "https://arxiv.org/abs/1411.6801",
+      "ref": "Espinosa, Sanz, Valeriani & Vega (2014), J. Chem. Phys. 141, 18C529 (DOI: 10.1063/1.4897524)",
+      "scope": "PDF opened; Table I/II/III/IV and p.11 PNG visually verified."
+    },
+    {
+      "source": "https://arxiv.org/abs/1411.7162",
+      "ref": "Espinosa, Vega & Sanz (2014), Mold integration method",
+      "scope": "PDF opened; methodological background checked."
+    },
+    {
+      "source": "https://arxiv.org/abs/1505.01126",
+      "ref": "Haji-Akbari & Debenedetti (2015), PNAS 112, 10582",
+      "scope": "PDF opened; pp.7-8 coarse-grained FFS and prior-studies comparison read."
+    },
+    {
+      "source": "https://arxiv.org/abs/1711.11086",
+      "ref": "Haji-Akbari (2018), J. Chem. Phys. 149, 072303 (DOI: 10.1063/1.5018303)",
+      "scope": "PDF opened; Eqs. (6)-(13), Appendix A, Fig. 5B (p.17), and Table II (p.18) PNG-verified."
+    },
+    {
+      "source": "https://arxiv.org/abs/1807.05551",
+      "ref": "Cheng, Dellago & Ceriotti (2018), PCCP 20, 28732-28740 (DOI: 10.1039/c8cp04561e)",
+      "scope": "PDF opened; Eqs. (2)-(12), Table I, and stacking-disorder/curvature discussion read."
+    },
+    {
+      "source": "https://arxiv.org/abs/2003.02755",
+      "ref": "Espinosa, Vega & Sanz (2020), droplet homogeneous ice nucleation",
+      "scope": "PDF opened; contextual seeding reference checked."
+    },
+    {
+      "source": "https://arxiv.org/abs/2008.10179",
+      "ref": "Hussain & Haji-Akbari (2020), finite-size effects in heterogeneous ice nucleation",
+      "scope": "PDF opened; qualitative finite-size scaling (1.7-4 decades) noted without extrapolating to bulk mW."
+    },
+    {
+      "source": "https://arxiv.org/abs/2203.01376",
+      "ref": "Piaggi, Weis, Panagiotopoulos, Debenedetti & Car (2022), PNAS 119, e2207294119",
+      "scope": "PDF opened; contextual ab-initio ML water nucleation reference checked."
+    },
+    {
+      "source": "https://arxiv.org/abs/2402.13892",
+      "ref": "Gispen, Espinosa, Sanz, Vega & Dijkstra (2024), Variational Umbrella Seeding",
+      "scope": "PDF opened; Sec. IVB, Fig. 6-7 (p.10 PNG verified), Tables I-II read."
+    },
+    {
+      "source": "https://doi.org/10.1063/5.0101383",
+      "ref": "Sanchez-Burgos et al. (2022), J. Chem. Phys. 157, 094503",
+      "scope": "Crossref-verified DOI (Lattice Mold calculations for mW and TIP4P/ICE; paywalled PDF not opened, no scalar values quoted)."
+    },
+    {
+      "source": "https://doi.org/10.1038/nmat3977",
+      "ref": "Russo, Romano & Tanaka (2014), Nat. Mater. 13, 733-739",
+      "scope": "Crossref-verified DOI; mW Table IV data transcribed via arXiv:1411.6801 and arXiv:2402.13892."
+    },
+    {
+      "source": "https://doi.org/10.1038/nature24279",
+      "ref": "Lupi et al. (2017), Nature 551, 218-222",
+      "scope": "Crossref-verified DOI (stacking disorder in mW ice nucleation; paywalled PDF not opened)."
+    },
+    {
+      "source": "https://doi.org/10.1038/nature10586",
+      "ref": "Moore & Molinero (2011), Nature 479, 506-508",
+      "scope": "Crossref-verified DOI (structural transformation in supercooled mW water)."
+    },
+    {
+      "source": "https://doi.org/10.1021/jp805227c",
+      "ref": "Molinero & Moore (2009), J. Phys. Chem. B 113, 4008-4016",
+      "scope": "Crossref-verified DOI (original mW model definition)."
+    },
+    {
+      "source": "https://doi.org/10.1063/1.4766362",
+      "ref": "Reinhardt, Doye, Noya & Vega (2012), J. Chem. Phys. 137, 194504",
+      "scope": "Crossref-verified DOI (chain-exclusion algorithm used by Haji-Akbari 2014/2018)."
+    },
+    {
+      "source": "https://doi.org/10.1063/1.4939641",
+      "ref": "Espinosa, Vega, Valeriani & Sanz (2016), J. Chem. Phys. 144, 034501",
+      "scope": "Crossref-verified DOI (seeding approach)."
+    },
+    {
+      "source": "https://doi.org/10.1039/c6fd00141f",
+      "ref": "Espinosa et al. (2016), Faraday Discuss. 195, 569-582",
+      "scope": "Crossref-verified DOI (original lattice mold method)."
+    }
+  ]
+}

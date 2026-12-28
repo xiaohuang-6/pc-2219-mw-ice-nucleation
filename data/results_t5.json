@@ -1,0 +1,564 @@
+{
+  "schema": "pc2219-t5/1",
+  "dataset_count": 28,
+  "dataset": [
+    {
+      "study": "Li2011_FFS",
+      "method": "cFFS",
+      "T_K": 220.0,
+      "p_bar": 1.0,
+      "log10_J": 25.332034277027518,
+      "se": null,
+      "provenance": "quoted verbatim in arXiv:1109.6837 p.9 (2.148e25 m^-3 s^-1)"
+    },
+    {
+      "study": "Li2011_FFS",
+      "method": "cFFS",
+      "T_K": 240.0,
+      "p_bar": 1.0,
+      "log10_J": -6.776763726897002,
+      "se": null,
+      "provenance": "quoted verbatim in arXiv:1109.6837 p.9 (1.672e-7 m^-3 s^-1)"
+    },
+    {
+      "study": "RD2012_US_FG",
+      "method": "US_unseeded",
+      "T_K": 220.0,
+      "p_bar": 1.0,
+      "log10_J": 29.414973347970818,
+      "se": null,
+      "provenance": "arXiv:1109.6837 p.9 (2.6e29 m^-3 s^-1; N=1400, nc=114)"
+    },
+    {
+      "study": "RD2012_US_Ih",
+      "method": "US_Ih_seeded",
+      "T_K": 220.0,
+      "p_bar": 1.0,
+      "log10_J": 31.812913356642856,
+      "se": null,
+      "provenance": "arXiv:1109.6837 p.9 (6.5e31 m^-3 s^-1; N=1400, nc=85)"
+    },
+    {
+      "study": "HA2014_cFFS",
+      "method": "cFFS",
+      "T_K": 220.0,
+      "p_bar": 1.0,
+      "log10_J": 23.1065,
+      "se": 0.227,
+      "provenance": "arXiv:1409.0953 Tab. II"
+    },
+    {
+      "study": "HA2014_cFFS",
+      "method": "cFFS",
+      "T_K": 225.0,
+      "p_bar": 1.0,
+      "log10_J": 18.8993,
+      "se": 0.2452,
+      "provenance": "arXiv:1409.0953 Tab. II"
+    },
+    {
+      "study": "HA2014_cFFS",
+      "method": "cFFS",
+      "T_K": 230.0,
+      "p_bar": 1.0,
+      "log10_J": 11.1409,
+      "se": 0.311,
+      "provenance": "arXiv:1409.0953 Tab. II"
+    },
+    {
+      "study": "HA2014_cFFS",
+      "method": "cFFS",
+      "T_K": 235.0,
+      "p_bar": 1.0,
+      "log10_J": 0.133,
+      "se": 0.351,
+      "provenance": "arXiv:1409.0953 Tab. II"
+    },
+    {
+      "study": "HA2018_MFPT",
+      "method": "MFPT",
+      "T_K": 210.0,
+      "p_bar": 1.01325,
+      "log10_J": 31.3738,
+      "se": 0.0992,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "HA2018_cFFS",
+      "method": "cFFS",
+      "T_K": 210.0,
+      "p_bar": 1.01325,
+      "log10_J": 31.3849,
+      "se": 0.1023,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "HA2018_cFFS",
+      "method": "cFFS",
+      "T_K": 215.0,
+      "p_bar": 1.01325,
+      "log10_J": 28.5597,
+      "se": 0.1428,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "HA2018_cFFS",
+      "method": "cFFS",
+      "T_K": 220.0,
+      "p_bar": 1.01325,
+      "log10_J": 24.5743,
+      "se": 0.1328,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "HA2018_cFFS",
+      "method": "cFFS",
+      "T_K": 225.0,
+      "p_bar": 1.01325,
+      "log10_J": 19.0375,
+      "se": 0.1763,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "HA2018_cFFS",
+      "method": "cFFS",
+      "T_K": 230.0,
+      "p_bar": 1.01325,
+      "log10_J": 12.5118,
+      "se": 0.2099,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "HA2018_jFFS",
+      "method": "jFFS",
+      "T_K": 210.0,
+      "p_bar": 1.01325,
+      "log10_J": 31.5171,
+      "se": 0.0807,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "HA2018_jFFS",
+      "method": "jFFS",
+      "T_K": 215.0,
+      "p_bar": 1.01325,
+      "log10_J": 29.5037,
+      "se": 0.1132,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "HA2018_jFFS",
+      "method": "jFFS",
+      "T_K": 220.0,
+      "p_bar": 1.01325,
+      "log10_J": 24.8672,
+      "se": 0.2454,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "HA2018_jFFS",
+      "method": "jFFS",
+      "T_K": 225.0,
+      "p_bar": 1.01325,
+      "log10_J": 19.7176,
+      "se": 0.1978,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "HA2018_jFFS",
+      "method": "jFFS",
+      "T_K": 230.0,
+      "p_bar": 1.01325,
+      "log10_J": 14.9825,
+      "se": 0.1667,
+      "provenance": "arXiv:1711.11086 Tab. II"
+    },
+    {
+      "study": "Russo2014_US",
+      "method": "US",
+      "T_K": 215.1,
+      "p_bar": 0.0,
+      "log10_J": 29.4,
+      "se": 1.0,
+      "provenance": "quoted verbatim in arXiv:1411.6801 Tab. IV (nominal 1-decade weight)"
+    },
+    {
+      "study": "Russo2014_US",
+      "method": "US",
+      "T_K": 225.0,
+      "p_bar": 0.0,
+      "log10_J": 22.58,
+      "se": 1.0,
+      "provenance": "quoted verbatim in arXiv:1411.6801 Tab. IV (nominal 1-decade weight)"
+    },
+    {
+      "study": "Russo2014_US",
+      "method": "US",
+      "T_K": 235.0,
+      "p_bar": 0.0,
+      "log10_J": 8.7,
+      "se": 1.0,
+      "provenance": "quoted verbatim in arXiv:1411.6801 Tab. IV (nominal 1-decade weight)"
+    },
+    {
+      "study": "Espinosa2014_Seed",
+      "method": "Seeding",
+      "T_K": 215.1,
+      "p_bar": 1.0,
+      "log10_J": 23.2,
+      "se": 6.0,
+      "provenance": "arXiv:1411.6801 Tab. IV (paper states ~6-decade total uncertainty at high supercooling)"
+    },
+    {
+      "study": "Espinosa2014_Seed",
+      "method": "Seeding",
+      "T_K": 225.0,
+      "p_bar": 1.0,
+      "log10_J": 17.5,
+      "se": 6.0,
+      "provenance": "arXiv:1411.6801 Tab. IV (paper states ~6-decade total uncertainty at high supercooling)"
+    },
+    {
+      "study": "Espinosa2014_Seed",
+      "method": "Seeding",
+      "T_K": 235.0,
+      "p_bar": 1.0,
+      "log10_J": 6.8,
+      "se": 6.0,
+      "provenance": "arXiv:1411.6801 Tab. IV (paper states ~6-decade total uncertainty at high supercooling)"
+    },
+    {
+      "study": "Cheng2018_US_Ih",
+      "method": "US_GDS_Ih",
+      "T_K": 240.0,
+      "p_bar": 1.0,
+      "log10_J": -2.3,
+      "se": null,
+      "provenance": "arXiv:1807.05551 Tab. I"
+    },
+    {
+      "study": "Cheng2018_US_Ic",
+      "method": "US_GDS_Ic",
+      "T_K": 240.0,
+      "p_bar": 1.0,
+      "log10_J": -2.8,
+      "se": null,
+      "provenance": "arXiv:1807.05551 Tab. I"
+    },
+    {
+      "study": "Cheng2018_US_mixed",
+      "method": "US_GDS_mixed",
+      "T_K": 240.0,
+      "p_bar": 1.0,
+      "log10_J": -0.5,
+      "se": null,
+      "provenance": "arXiv:1807.05551 Tab. I (0.3 m^-3 s^-1)"
+    }
+  ],
+  "cnt_wls_fits": {
+    "HA2014_cFFS": {
+      "n_points": 4,
+      "dof": 2,
+      "A_log10_J0_fit": 53.085487608612276,
+      "se_A": 0.6490319654740977,
+      "B_K3_fit": 19315468.45217614,
+      "se_B": 331761.30090875545,
+      "cov_AB": 210581.46177066193,
+      "chi2": 16.895368200641784,
+      "chi2_per_dof": 8.447684100320892,
+      "pred_220K": 23.634675215608247,
+      "pred_220K_se": 0.18698558859091816,
+      "pred_220K_arb_bounds": [
+        "[23.63467521560824839944539 +/- 1.10e-24]",
+        "[23.63467521560824839944539 +/- 1.10e-24]"
+      ],
+      "pred_230K": 10.86651195147202,
+      "pred_230K_se": 0.16286429135009692,
+      "pred_240K": -14.141214378368495,
+      "pred_240K_se": 0.5373005876624868,
+      "residuals": [
+        {
+          "T_K": 220.0,
+          "y_obs": 23.1065,
+          "y_fit": 23.634675215608247,
+          "residual": -0.5281752156082484
+        },
+        {
+          "T_K": 225.0,
+          "y_obs": 18.8993,
+          "y_fit": 18.19079520888374,
+          "residual": 0.708504791116261
+        },
+        {
+          "T_K": 230.0,
+          "y_obs": 11.1409,
+          "y_fit": 10.86651195147202,
+          "residual": 0.27438804852798004
+        },
+        {
+          "T_K": 235.0,
+          "y_obs": 0.133,
+          "y_fit": 0.6715229779511191,
+          "residual": -0.5385229779511191
+        }
+      ]
+    },
+    "HA2018_cFFS": {
+      "n_points": 5,
+      "dof": 3,
+      "A_log10_J0_fit": 52.27317573929456,
+      "se_A": 0.2844330510621462,
+      "B_K3_fit": 18237791.331251077,
+      "se_B": 193455.56663526912,
+      "cov_AB": 53681.20085808405,
+      "chi2": 5.513929825531707,
+      "chi2_per_dof": 1.8379766085105689,
+      "pred_220K": 24.46552653372132,
+      "pred_220K_se": 0.0648790704656251,
+      "pred_220K_arb_bounds": [
+        "[24.46552653372131984460876 +/- 1.94e-24]",
+        "[24.46552653372131984460876 +/- 1.94e-24]"
+      ],
+      "pred_230K": 12.409743477192492,
+      "pred_230K_se": 0.1582203101466417,
+      "pred_240K": -11.20271487979241,
+      "pred_240K_se": 0.4007290099408259,
+      "residuals": [
+        {
+          "T_K": 210.0,
+          "y_obs": 31.3849,
+          "y_fit": 31.46241713264878,
+          "residual": -0.07751713264878057
+        },
+        {
+          "T_K": 215.0,
+          "y_obs": 28.5597,
+          "y_fit": 28.39279410546511,
+          "residual": 0.16690589453489096
+        },
+        {
+          "T_K": 220.0,
+          "y_obs": 24.5743,
+          "y_fit": 24.46552653372132,
+          "residual": 0.10877346627868016
+        },
+        {
+          "T_K": 225.0,
+          "y_obs": 19.0375,
+          "y_fit": 19.325379514205174,
+          "residual": -0.2878795142051742
+        },
+        {
+          "T_K": 230.0,
+          "y_obs": 12.5118,
+          "y_fit": 12.409743477192492,
+          "residual": 0.10205652280750703
+        }
+      ]
+    },
+    "HA2018_jFFS": {
+      "n_points": 5,
+      "dof": 3,
+      "A_log10_J0_fit": 50.29698957840269,
+      "se_A": 0.23241169336661474,
+      "B_K3_fit": 16328123.611736843,
+      "se_B": 163263.5686080562,
+      "cov_AB": 36792.91363749692,
+      "chi2": 69.9119916311467,
+      "chi2_per_dof": 23.303997210382235,
+      "pred_220K": 25.40106192282133,
+      "pred_220K_se": 0.06151602575078999,
+      "pred_220K_arb_bounds": [
+        "[25.40106192282133214657390 +/- 1.42e-24]",
+        "[25.40106192282133214657390 +/- 1.42e-24]"
+      ],
+      "pred_230K": 14.607632367238086,
+      "pred_230K_se": 0.14324701248090566,
+      "pred_240K": -6.5323802487188685,
+      "pred_240K_se": 0.3475493619210525,
+      "residuals": [
+        {
+          "T_K": 210.0,
+          "y_obs": 31.5171,
+          "y_fit": 31.665312484857452,
+          "residual": -0.14821248485745095
+        },
+        {
+          "T_K": 215.0,
+          "y_obs": 29.5037,
+          "y_fit": 28.917107764288875,
+          "residual": 0.5865922357111234
+        },
+        {
+          "T_K": 220.0,
+          "y_obs": 24.8672,
+          "y_fit": 25.40106192282133,
+          "residual": -0.5338619228213322
+        },
+        {
+          "T_K": 225.0,
+          "y_obs": 19.7176,
+          "y_fit": 20.799136481699236,
+          "residual": -1.0815364816992368
+        },
+        {
+          "T_K": 230.0,
+          "y_obs": 14.9825,
+          "y_fit": 14.607632367238086,
+          "residual": 0.3748676327619149
+        }
+      ]
+    },
+    "Russo2014_US": {
+      "n_points": 3,
+      "dof": 1,
+      "A_log10_J0_fit": 49.094280606418565,
+      "se_A": 2.019959951396254,
+      "B_K3_fit": 14846219.954719797,
+      "se_B": 995500.1631003154,
+      "cov_AB": 1926982.049638921,
+      "chi2": 0.14492966121887735,
+      "chi2_per_dof": 0.14492966121887735,
+      "pred_220K": 26.457851170897133,
+      "pred_220K_se": 0.7126797159808731,
+      "pred_220K_arb_bounds": [
+        "[26.45785117089713094026172 +/- 2.52e-24]",
+        "[26.45785117089713094026172 +/- 2.52e-24]"
+      ],
+      "pred_230K": 16.644008928008983,
+      "pred_230K_se": 0.625335688184989,
+      "pred_240K": -2.577383842220288,
+      "pred_240K_se": 1.6344714261027562,
+      "residuals": [
+        {
+          "T_K": 215.1,
+          "y_obs": 29.4,
+          "y_fit": 29.59845870923597,
+          "residual": -0.1984587092359693
+        },
+        {
+          "T_K": 225.0,
+          "y_obs": 22.58,
+          "y_fit": 22.273586099250473,
+          "residual": 0.3064139007495275
+        },
+        {
+          "T_K": 235.0,
+          "y_obs": 8.7,
+          "y_fit": 8.807955191513559,
+          "residual": -0.10795519151355822
+        }
+      ]
+    },
+    "Espinosa2014_Seed": {
+      "n_points": 3,
+      "dof": 1,
+      "A_log10_J0_fit": 38.62546126962392,
+      "se_A": 12.119759708377524,
+      "B_K3_fit": 11721680.402283777,
+      "se_B": 5973000.9786018925,
+      "cov_AB": 69371353.78700116,
+      "chi2": 0.00010953443115732744,
+      "chi2_per_dof": 0.00010953443115732744,
+      "pred_220K": 20.75310102564967,
+      "pred_220K_se": 4.276078295885239,
+      "pred_220K_arb_bounds": [
+        "[20.75310102564967152907723 +/- 1.69e-24]",
+        "[20.75310102564967152907723 +/- 1.69e-24]"
+      ],
+      "pred_230K": 13.004682731941466,
+      "pred_230K_se": 3.7520141291099343,
+      "pred_240K": -2.1713704066062776,
+      "pred_240K_se": 9.806828556616537,
+      "residuals": [
+        {
+          "T_K": 215.1,
+          "y_obs": 23.2,
+          "y_fit": 23.2327354339832,
+          "residual": -0.03273543398320069
+        },
+        {
+          "T_K": 225.0,
+          "y_obs": 17.5,
+          "y_fit": 17.44945753674335,
+          "residual": 0.05054246325665001
+        },
+        {
+          "T_K": 235.0,
+          "y_obs": 6.8,
+          "y_fit": 6.81780702927345,
+          "residual": -0.01780702927344932
+        }
+      ]
+    }
+  },
+  "pairwise_discrepancies_decades": {
+    "220K_RD12_FG_minus_Li11": 4.0829390709433,
+    "220K_RD12_Ih_minus_Li11": 6.480879079615337,
+    "220K_RD12_Ih_minus_FG": 2.3979400086720375,
+    "220K_RD12_FG_minus_HA2018_jFFS": 4.547773347970818,
+    "220K_RD12_Ih_minus_HA2018_jFFS": 6.945713356642855,
+    "220K_Li11_minus_HA2018_jFFS": 0.464834277027518,
+    "220K_HA2018_jFFS_minus_HA2018_cFFS": 0.2929,
+    "220K_HA2018_cFFS_minus_HA2014_cFFS": 1.4678,
+    "220K_Russo14_CNTfit_minus_HA2018_jFFS": 1.5906511708971323,
+    "215K_Russo14_minus_HA2018_jFFS": -0.1037,
+    "225K_Russo14_minus_HA2018_jFFS": 2.8624,
+    "230K_HA2018_jFFS_minus_HA2018_cFFS": 2.4707,
+    "230K_HA2018_jFFS_minus_HA2014_cFFS": 3.8416,
+    "240K_Cheng18_mixed_minus_Li11": 6.253884981616665,
+    "240K_Cheng18_Ih_minus_Li11": 4.475733731233022,
+    "240K_Cheng18_mixed_minus_HA2018_jFFS_extrap": 6.0323802487188685
+  },
+  "discrepancy_budget": [
+    {
+      "mechanism": "Jumpy order-parameter skipping (jFFS vs cFFS)",
+      "range_decades_220K": "0.29 +/- 0.28 (1.05 sigma)",
+      "range_decades_230K": "2.47 +/- 0.27 (9.2 sigma; 3.84 vs 2014 cFFS)",
+      "status": "established_primary_data",
+      "source": "arXiv:1711.11086 Tab. II; arXiv:1409.0953 Tab. II"
+    },
+    {
+      "mechanism": "Order-parameter / dividing-surface & curvature zeta",
+      "range_decades_220K": "~1-4 (surface-shell shifts nc 85->150, 114->200)",
+      "range_decades_230K": "~3 at 240 K (zeta=0.2); ~4-5 Seeding OP uncertainty",
+      "status": "established_theory_and_primary_data",
+      "source": "arXiv:1109.6837 p.6-7; arXiv:1807.05551 p.7; arXiv:2402.13892 p.10"
+    },
+    {
+      "mechanism": "Stacking disorder / seed polymorph selection",
+      "range_decades_220K": "2.40 (RD12 Ih-seed vs FG); <=1.6 max pure mixing entropy at N=114",
+      "range_decades_230K": "~1.8 at 240 K (Cheng18 mixed vs Ih)",
+      "status": "established_primary_data",
+      "source": "arXiv:1109.6837 p.9; arXiv:1807.05551 Tab. I"
+    },
+    {
+      "mechanism": "Same-author cFFS protocol sensitivity (HA18 vs HA14)",
+      "range_decades_220K": "1.47 +/- 0.26 (5.6 sigma)",
+      "range_decades_230K": "1.37 +/- 0.38 (3.7 sigma)",
+      "status": "established_primary_data",
+      "source": "arXiv:1711.11086 Tab. II vs arXiv:1409.0953 Tab. II"
+    },
+    {
+      "mechanism": "Extreme-value P(n_max) vs single-cluster normalization",
+      "range_decades_220K": "3.146 (= log10 1400) IF double-counted",
+      "range_decades_230K": "3.30-3.91 for N=2000-8192 IF double-counted",
+      "status": "unverified_hypothesis_no_raw_RD12_code",
+      "source": "Auer & Frenkel scaling; arXiv:1109.6837 p.4,6,9"
+    },
+    {
+      "mechanism": "Kinetic prefactor J0 = Z * rho_liq * f+",
+      "range_decades_220K": "0.597 full span (39.480..40.077) across all 10 estimates",
+      "range_decades_230K": "0.597 full span (39.480..40.077) across all 10 estimates",
+      "status": "ruled_out_as_dominant_cause",
+      "source": "Theorem 4 audit of RD12/Russo14/Espinosa14/Gispen24/Cheng18"
+    },
+    {
+      "mechanism": "Bulk finite-size effects (N=1400 vs 2000-8192)",
+      "range_decades_220K": "unquantified in mW bulk (qualitatively noted)",
+      "range_decades_230K": "up to 1.7-4 dec in heterogeneous ice (arXiv:2008.10179)",
+      "status": "open_requires_identical_MD_sweep",
+      "source": "arXiv:2008.10179; arXiv:1611.06456 Sec. IID1"
+    }
+  ]
+}

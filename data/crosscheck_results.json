@@ -1,0 +1,65 @@
+{
+  "schema": "pc2219-crosscheck-cpp17/1",
+  "compiler_flags": "-std=c++17 -O2 -Wall -Wextra -Werror",
+  "rng": "std::mt19937_64 seed=20262219",
+  "t1": {
+    "p4_exact": 0.030225,
+    "p4_cffs_boundary": 0.003,
+    "p4_cffs_regular": 0.013375,
+    "p8_exact": 1.3441682524e-05,
+    "p8_decades_underest_bnd": 5.914033694388933,
+    "mc_trajectories": 400000,
+    "mc_batches": 20,
+    "mc_empty_moves": 0,
+    "mc_p_hat_100k": 0.0308,
+    "mc_p_hat_200k": 0.03058,
+    "mc_p_hat_400k": 0.0304125,
+    "mc_se": 0.0003818044932326381,
+    "mc_z_score": 0.4910890346325957
+  },
+  "t2": {
+    "dG_fg_220_kBT": 34.68751463679857,
+    "gamma_from_t2_345_mJ_m2": 22.21545349932827,
+    "curv_shift_240K_decades": 2.888663156108558,
+    "vus_220K_dG_kBT": 29.48783290486811,
+    "vus_220K_log10_J": 26.89256689046666,
+    "ev_exact": 0.01386367963719063,
+    "ev_mc_mean": 0.01373,
+    "ev_mc_se": 0.0002253768773457146
+  },
+  "t3": {
+    "k_max_550": 8,
+    "dG_sf_550_kBT": -4.819064203573218,
+    "mean_cubicity_550": 0.4522755044915924,
+    "bf12_rel_err": 5.602698543220244e-19,
+    "mh_proposed_moves": 2000000,
+    "mh_accepted_moves": 1809540,
+    "mh_empty_moves": 0,
+    "mh_acceptance_rate": 0.90477,
+    "mh_mean_cubicity": 0.4519679375000001,
+    "mh_se": 0.0003709385242525656,
+    "mh_z_score": 0.8291589346565904
+  },
+  "t4": {
+    "J_norel": 0.00186626746506986,
+    "J_with_kr": 0.003341625207296849,
+    "J_fast_limit": 0.02106714628297362,
+    "p_ext_1000_exact": 0.01693380649952754,
+    "p_ext_1000_mc_mean": 0.01708,
+    "p_ext_1000_mc_se": 0.0003383862632523589,
+    "p_ext_1000_mc_z": 0.4320314278344032
+  },
+  "t5": {
+    "HA2018_jFFS_pred_220K": 25.40106192282133,
+    "HA2018_jFFS_pred_240K": -6.532380248718868,
+    "HA2018_jFFS_chi2": 69.91199163114671,
+    "HA2018_cFFS_pred_220K": 24.46552653372132,
+    "HA2018_cFFS_chi2": 5.513929825531707,
+    "HA2014_cFFS_pred_220K": 23.63467521560825,
+    "HA2014_cFFS_chi2": 16.89536820064178,
+    "Russo2014_US_pred_220K": 26.45785117089713,
+    "Russo2014_US_chi2": 0.1449296612188773,
+    "Espinosa2014_Seed_pred_220K": 20.75310102564967,
+    "Espinosa2014_Seed_chi2": 0.0001095344311573274
+  }
+}
