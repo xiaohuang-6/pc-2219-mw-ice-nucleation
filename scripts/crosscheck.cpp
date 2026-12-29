@@ -305,7 +305,7 @@ int main(int argc, char** argv) {
     // VUS 220 K interpolation
     const long double w_vus = (220.0L - 215.1L) / (225.0L - 215.1L);
     const auto pk_vus_220 = solve_acnt_peak(
-        (1.0L - w_vus) * 0.6248L + w_vus * 0.5048L,
+        (1.0L - w_vus) * 0.62L + w_vus * 0.50L,
         (1.0L - w_vus) * 4.29L + w_vus * 3.95L,
         (1.0L - w_vus) * (-3.47L) + w_vus * (-0.06L),
         (1.0L - w_vus) * 7.54L + w_vus * 3.42L);

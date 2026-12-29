@@ -137,10 +137,10 @@ def main() -> None:
             "Matches printed 22.58 within rounding of Z, f+, rho_liq.",
         ),
         make_entry(
-            "AUD-09", "arXiv:2402.13892 Tab. I & II",
-            "Gispen et al. (2024) mW 235.0 K aCNT Table II NPT peak vs Table I 73.4 kBT",
+            "AUD-09", "arXiv:2402.13892 Tab. I (p.12) & II (p.15, PNG verified)",
+            "Gispen et al. (2024) mW 235.0 K aCNT Table II NPT peak (|dmu|=0.38 kBT) vs Table I 73.4 kBT",
             vus_235_npt, 73.4, 0.02, "kBT",
-            "Exact quadratic peak from rounded 2-decimal Table II coefficients gives 71.964 kBT vs Table I 73.4 kBT (diff -1.436 kBT, 1.96%).",
+            f"Exact quadratic peak from PNG-verified 2-decimal Table II coefficients (|dmu|=0.38 kBT; ref [48] stripped) gives {vus_235_npt:.3f} kBT vs Table I 73.4 kBT (diff {vus_235_npt - 73.4:+.3f} kBT, {abs(vus_235_npt - 73.4) / 73.4 * 100:.2f}%).",
         ),
         make_entry(
             "AUD-10", "arXiv:1807.05551 Tab. I",
@@ -190,7 +190,7 @@ def main() -> None:
         {"source": "https://arxiv.org/abs/2203.01376", "ref": "Piaggi, Weis, Panagiotopoulos, Debenedetti & Car (2022), PNAS 119, e2207294119",
          "scope": "PDF opened; contextual ab-initio ML water nucleation reference checked."},
         {"source": "https://arxiv.org/abs/2402.13892", "ref": "Gispen, Espinosa, Sanz, Vega & Dijkstra (2024), Variational Umbrella Seeding",
-         "scope": "PDF opened; Sec. IVB, Fig. 6-7 (p.10 PNG verified), Tables I-II read."},
+         "scope": "PDF opened; Sec. IVB, Fig. 6-7 (p.10 PNG verified), Table I (p.12 PNG verified), and Table II (p.15 PNG verified; superscript ref markers [37,39,41,42,48] stripped from |dmu| and Reference columns)."},
         {"source": "https://doi.org/10.1063/5.0101383", "ref": "Sanchez-Burgos et al. (2022), J. Chem. Phys. 157, 094503",
          "scope": "Crossref-verified DOI (Lattice Mold calculations for mW and TIP4P/ICE; paywalled PDF not opened, no scalar values quoted)."},
         {"source": "https://doi.org/10.1038/nmat3977", "ref": "Russo, Romano & Tanaka (2014), Nat. Mater. 13, 733-739",

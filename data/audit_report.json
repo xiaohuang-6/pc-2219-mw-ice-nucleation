@@ -102,15 +102,15 @@
     },
     {
       "id": "AUD-09",
-      "source": "arXiv:2402.13892 Tab. I & II",
-      "description": "Gispen et al. (2024) mW 235.0 K aCNT Table II NPT peak vs Table I 73.4 kBT",
-      "computed": 71.96402283672738,
+      "source": "arXiv:2402.13892 Tab. I (p.12) & II (p.15, PNG verified)",
+      "description": "Gispen et al. (2024) mW 235.0 K aCNT Table II NPT peak (|dmu|=0.38 kBT) vs Table I 73.4 kBT",
+      "computed": 73.54907018702971,
       "printed": 73.4,
       "unit": "kBT",
-      "rel_diff": 0.019563721570471728,
+      "rel_diff": 0.0020309289786063665,
       "flag_threshold_rel": 0.02,
       "flagged": false,
-      "note": "Exact quadratic peak from rounded 2-decimal Table II coefficients gives 71.964 kBT vs Table I 73.4 kBT (diff -1.436 kBT, 1.96%)."
+      "note": "Exact quadratic peak from PNG-verified 2-decimal Table II coefficients (|dmu|=0.38 kBT; ref [48] stripped) gives 73.549 kBT vs Table I 73.4 kBT (diff +0.149 kBT, 0.20%)."
     },
     {
       "id": "AUD-10",
@@ -218,7 +218,7 @@
     {
       "source": "https://arxiv.org/abs/2402.13892",
       "ref": "Gispen, Espinosa, Sanz, Vega & Dijkstra (2024), Variational Umbrella Seeding",
-      "scope": "PDF opened; Sec. IVB, Fig. 6-7 (p.10 PNG verified), Tables I-II read."
+      "scope": "PDF opened; Sec. IVB, Fig. 6-7 (p.10 PNG verified), Table I (p.12 PNG verified), and Table II (p.15 PNG verified; superscript ref markers [37,39,41,42,48] stripped from |dmu| and Reference columns)."
     },
     {
       "source": "https://doi.org/10.1063/5.0101383",

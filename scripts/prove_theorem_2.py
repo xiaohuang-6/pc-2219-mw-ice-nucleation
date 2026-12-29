@@ -113,7 +113,6 @@ def main() -> None:
 
     gamma_table = []
     for label, g_mJ in [
-        ("RD12_LiOP_unconstrained", "20.8"),
         ("RD12_Ih_fit", "22.9"),
         ("RD12_TIP4P_ref", "24.0"),
         ("RD12_FG_fit", "26.2"),
@@ -195,19 +194,31 @@ def main() -> None:
             "log10_N_arb_bounds": arb_bounds(l10N),
         })
 
-    # Gispen et al. (2024) arXiv:2402.13892 Table II aCNT fits (mW, p=0) verified vs Table I
+    # Consistent joint CNT evaluation for R&D12 unconstrained Li-OP fit: (gamma=20.8 mJ/m^2, dmu/kB=81.52 K)
+    g_unc = flint.arb("20.8e-3")
+    dmu_unc_SI = flint.arb("81.52") * kB
+    nc_unc = flint.arb(32) * pi * g_unc**3 / (flint.arb(3) * rho_s_220**2 * dmu_unc_SI**3)
+    dG_unc = flint.arb(16) * pi * g_unc**3 / (flint.arb(3) * rho_s_220**2 * dmu_unc_SI**2 * kB * T220)
+    Z_unc = (dG_unc / (flint.arb(3) * pi * nc_unc**2)).sqrt()
+    log10_J_unc = arb_log10(J0_ref) - dG_unc / ln10
+
+    # Gispen et al. (2024) arXiv:2402.13892 Table I (p.12) & Table II (p.15, PNG verified)
+    # NOTE: Table I & II print |dmu| = 0.62, 0.50, 0.38 followed by superscript ref [48]
+    # (and Reference column followed by superscript ref [39]). Ref markers are stripped here.
     vus_fits = [
-        {"label": "IV", "T_K": 215.1, "dmu": "0.6248", "g2_NPT": "4.29", "g1_NPT": "-3.47", "g0_NPT": "7.54",
-         "g2_NVE": "4.25", "g1_NVE": "-2.98", "g0_NVE": "6.86", "TabI_nc": 72, "TabI_NPT": 22.4, "TabI_NVE": 23.1, "Russo_Ref": 23.5},
-        {"label": "V", "T_K": 225.0, "dmu": "0.5048", "g2_NPT": "3.95", "g1_NPT": "-0.06", "g0_NPT": "3.42",
-         "g2_NVE": "3.99", "g1_NVE": "-0.45", "g0_NVE": "3.90", "TabI_nc": 148, "TabI_NPT": 40.0, "TabI_NVE": 39.5, "Russo_Ref": 40.1},
-        {"label": "VI", "T_K": 235.0, "dmu": "0.3848", "g2_NPT": "3.77", "g1_NPT": "2.69", "g0_NPT": "0.32",
-         "g2_NVE": "3.77", "g1_NVE": "2.75", "g0_NVE": "0.23", "TabI_nc": 336, "TabI_NPT": 73.4, "TabI_NVE": 73.7, "Russo_Ref": 72.0},
+        {"label": "IV", "T_K": 215.1, "dmu": "0.62", "g2_NPT": "4.29", "g1_NPT": "-3.47", "g0_NPT": "7.54",
+         "g2_NVE": "4.25", "g1_NVE": "-2.98", "g0_NVE": "6.86", "TabI_nc": 72, "TabI_cnt_half": 22.3, "TabI_NPT": 22.4, "TabI_NVE": 23.1, "Russo_Ref": 23.5},
+        {"label": "V", "T_K": 225.0, "dmu": "0.50", "g2_NPT": "3.95", "g1_NPT": "-0.06", "g0_NPT": "3.42",
+         "g2_NVE": "3.99", "g1_NVE": "-0.45", "g0_NVE": "3.90", "TabI_nc": 148, "TabI_cnt_half": 37.0, "TabI_NPT": 40.0, "TabI_NVE": 39.5, "Russo_Ref": 40.1},
+        {"label": "VI", "T_K": 235.0, "dmu": "0.38", "g2_NPT": "3.77", "g1_NPT": "2.69", "g0_NPT": "0.32",
+         "g2_NVE": "3.77", "g1_NVE": "2.75", "g0_NVE": "0.23", "TabI_nc": 336, "TabI_cnt_half": 63.8, "TabI_NPT": 73.4, "TabI_NVE": 73.7, "Russo_Ref": 72.0},
     ]
     vus_checked = []
     J0_vus = flint.arb("5e39")
     for row in vus_fits:
         dm = flint.arb(row["dmu"])
+        cnt_half_check = flint.arb(row["TabI_nc"]) * dm / flint.arb(2)
+        assert abs(float(cnt_half_check) - row["TabI_cnt_half"]) < 0.1
         nc_npt, dG_npt, Z_npt = solve_acnt_peak(dm, flint.arb(row["g2_NPT"]), flint.arb(row["g1_NPT"]), flint.arb(row["g0_NPT"]))
         nc_nve, dG_nve, Z_nve = solve_acnt_peak(dm, flint.arb(row["g2_NVE"]), flint.arb(row["g1_NVE"]), flint.arb(row["g0_NVE"]))
         logJ_npt = arb_log10(J0_vus) - dG_npt / ln10
@@ -216,6 +227,8 @@ def main() -> None:
             "label": row["label"],
             "T_K": row["T_K"],
             "dmu_kBT": float(dm),
+            "TabI_cnt_nc_dmu_half": row["TabI_cnt_half"],
+            "cnt_nc_dmu_half_recomputed": float(cnt_half_check),
             "nc_recomputed_NPT": float(nc_npt),
             "dG_recomputed_NPT": float(dG_npt),
             "dG_recomputed_NPT_arb_bounds": arb_bounds(dG_npt),
@@ -232,9 +245,9 @@ def main() -> None:
             "log10_J_NVE_J0_5e39": float(logJ_nve),
         })
 
-    # Also interpolate VUS (g2, g1, g0, |dmu|) linearly in T to 220.0 K (midpoint of 215.1 and 225.0)
+    # Also interpolate VUS (g2, g1, g0, |dmu|) linearly in T to 220.0 K (between 215.1 and 225.0)
     w = (flint.arb("220.0") - flint.arb("215.1")) / (flint.arb("225.0") - flint.arb("215.1"))
-    dmu_220_vus = (1 - w) * flint.arb("0.6248") + w * flint.arb("0.5048")
+    dmu_220_vus = (1 - w) * flint.arb("0.62") + w * flint.arb("0.50")
     g2_220_vus = (1 - w) * flint.arb("4.29") + w * flint.arb("3.95")
     g1_220_vus = (1 - w) * flint.arb("-3.47") + w * flint.arb("-0.06")
     g0_220_vus = (1 - w) * flint.arb("7.54") + w * flint.arb("3.42")
@@ -326,10 +339,18 @@ def main() -> None:
                 "dmu_kB_K": 81.52,
                 "gamma_mJ_m2": 20.8,
                 "t3": 0.28,
+                "joint_cnt_n_c": float(nc_unc),
+                "joint_cnt_dG_star_kBT": float(dG_unc),
+                "joint_cnt_dG_star_kBT_arb_bounds": arb_bounds(dG_unc),
+                "joint_cnt_Z": float(Z_unc),
+                "joint_cnt_log10_J_m3_s": float(log10_J_unc),
+                "joint_cnt_log10_J_arb_bounds": arb_bounds(log10_J_unc),
                 "note": (
                     "Fitting all four t_i parameters gives a much better fit to CNT, yielding lower apparent "
                     "dmu/kB ~ 81.52 K and gamma ~ 20.8 mJ/m^2 (t3 = 0.28) because Li et al.'s generous OP "
-                    "includes liquid-like surface particles."
+                    "includes liquid-like surface particles. Evaluated separately using the joint fitted pair "
+                    "(gamma = 20.8 mJ/m^2, dmu/kB = 81.52 K) rather than mixing with bulk dmu/kB = 118 K; "
+                    "removed from cnt_220K_gamma_sweep."
                 ),
             },
         },

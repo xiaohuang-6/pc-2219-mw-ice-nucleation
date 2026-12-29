@@ -4,9 +4,9 @@ and umbrella-sampling ice nucleation rates in mW water").
 
 Supports:
   - default: validate committed data/*.json, compile and execute C++17
-    crosscheck.cpp (-std=c++17 -O2 -Wall -Wextra -Werror), run 33 adversarial
-    tamper tests (math/physics + audit + MC + Arb intervals + revision-1
-    withdrawal invariants + SHA-256 manifest),
+    crosscheck.cpp (-std=c++17 -O2 -Wall -Wextra -Werror), run 35 adversarial
+    tamper tests (math/physics + audit + MC + Arb intervals + revision-1/2
+    withdrawal & anti-fusion invariants + SHA-256 manifest),
     verify PYC_COUNT=0, and verify manifest.json SHA-256 digests.
   - --recompute: rerun T1-T5, audit_literature.py, and crosscheck.cpp first.
   - --skip-manifest: skip manifest verification (used during --recompute passes).
@@ -111,7 +111,10 @@ def validate_all(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc:
     assert 3.14 < d2["extreme_value_Pmax_shift"][0]["log10_N_decades"] < 3.15
     check_arb_bounds(d2["extreme_value_Pmax_shift"][0]["log10_N_arb_bounds"],
                      d2["extreme_value_Pmax_shift"][0]["log10_N_decades"], "T2 ev1400")
+    expected_vus_dmu = {"IV": 0.62, "V": 0.50, "VI": 0.38}
     for row in d2["gispen2024_vus_table_verification"]:
+        assert row["dmu_kBT"] == expected_vus_dmu[row["label"]], f"VUS fused ref digit? {row['label']}: {row['dmu_kBT']}"
+        assert abs(row["TabI_nc"] * row["dmu_kBT"] / 2.0 - row["TabI_cnt_nc_dmu_half"]) < 0.1
         assert abs(row["diff_NPT_kBT"]) < 2.0 and abs(row["diff_NVE_kBT"]) < 2.0
     v220 = d2["vus_interpolated_220K"]
     assert 25.0 < v220["dG_star_kBT"] < 38.0
@@ -121,8 +124,14 @@ def validate_all(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc:
     assert ri["barrier_invariant_exact"] is True and ri["true_rate_shift_decades"] == 0.0
     li_op = d2["rd12_li_op_comparison"]
     assert li_op["fixed_dmu_fit"]["gamma_mJ_m2"] == 34.9
-    assert li_op["unconstrained_4param_fit"]["gamma_mJ_m2"] == 20.8
+    unc = li_op["unconstrained_4param_fit"]
+    assert unc["gamma_mJ_m2"] == 20.8 and unc["dmu_kB_K"] == 81.52
+    assert 35.0 < unc["joint_cnt_dG_star_kBT"] < 38.0
+    assert 23.5 < unc["joint_cnt_log10_J_m3_s"] < 24.5
+    check_arb_bounds(unc["joint_cnt_dG_star_kBT_arb_bounds"], unc["joint_cnt_dG_star_kBT"], "T2 LiOP unc dG*")
+    check_arb_bounds(unc["joint_cnt_log10_J_arb_bounds"], unc["joint_cnt_log10_J_m3_s"], "T2 LiOP unc log10J")
     for r in d2["cnt_220K_gamma_sweep"]:
+        assert r["gamma_mJ_m2"] != 20.8, "Unconstrained 20.8 mJ/m^2 must not be mixed with fixed bulk dmu=118 K!"
         check_arb_bounds(r["dG_star_kBT_arb_bounds"], r["dG_star_kBT"], f"T2 sweep {r['label']}")
 
     # --- T3 ---
@@ -281,7 +290,9 @@ def run_tamper_tests(d1, d2, d3, d4, d5, da, dc) -> int:
     expect_reject("T4_ffs_claim_overstated", lambda a1, a2, a3, a4, *_: a4["kinetic_prefactor_summary"].__setitem__("rules_out_J0_for_ffs_vs_us", True))
     expect_reject("T5_j0_falsely_ruled_out", lambda a1, a2, a3, a4, a5, *_: a5["discrepancy_budget"][5].__setitem__("status", "ruled_out_as_dominant_cause"))
     expect_reject("T5_cluster_def_falsely_established", lambda a1, a2, a3, a4, a5, *_: a5["discrepancy_budget"][1].__setitem__("status", "established_theory_and_primary_data"))
-    # 33rd test: SHA-256 manifest tamper rejection on a temporary copy
+    expect_reject("T2_vus_fused_ref_digit", lambda a1, a2, *_: a2["gispen2024_vus_table_verification"][0].__setitem__("dmu_kBT", 0.6248))
+    expect_reject("T2_gamma_sweep_mixed_dmu", lambda a1, a2, *_: a2["cnt_220K_gamma_sweep"].append({**a2["cnt_220K_gamma_sweep"][0], "label": "bad", "gamma_mJ_m2": 20.8}))
+    # 35th test: SHA-256 manifest tamper rejection on a temporary copy
     with tempfile.TemporaryDirectory() as td:
         tmp_data = os.path.join(td, "sample.json")
         with open(tmp_data, "w", encoding="utf-8") as f:
