@@ -168,7 +168,7 @@ def main() -> None:
         {"source": "https://doi.org/10.1039/c1cp22167a", "ref": "Li, Donadio, Russo & Galli (2011), PCCP 13, 19807-19813",
          "scope": "Crossref-verified DOI; primary rate values taken verbatim from quotes in arXiv:1109.6837 p.9 & arXiv:1711.11086 Fig. 5B (paywalled full PDF not redistributed/opened)."},
         {"source": "https://arxiv.org/abs/1109.6837", "ref": "Reinhardt & Doye (2012), J. Chem. Phys. 136, 054501 (DOI: 10.1063/1.3677192)",
-         "scope": "PDF opened; pages 4 and 9 visually inspected via Ghostscript PNG to confirm Z^2 notation and Fig. 2."},
+         "scope": "PDF opened; pp. 4, 7, 9 visually inspected via Ghostscript PNG to confirm Z^2 notation, Sec. III.A (III.1) Li-OP fits (34.9 mJ/m^2 fixed-dmu caveat vs 20.8 mJ/m^2 unconstrained), and Fig. 2."},
         {"source": "https://arxiv.org/abs/1306.5123", "ref": "Reinhardt & Doye (2013), J. Chem. Phys. 139, 096102 (DOI: 10.1063/1.4819898)",
          "scope": "PDF opened; checked TIP4P/2005 follow-up and citations to 2011/2012 papers."},
         {"source": "https://arxiv.org/abs/1409.0953", "ref": "Haji-Akbari, DeFever, Sarupria & Debenedetti (2014), PCCP 16, 25916-25927 (DOI: 10.1039/c4cp03948c)",

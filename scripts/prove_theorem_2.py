@@ -61,15 +61,29 @@ def main() -> None:
     dGstar_dz_0 = sp.simplify(sp.diff(G_curv, z_sym).subs({z_sym: 0, n: nc_expr}))
     assert sp.simplify(dGstar_dz_0 - c_s * nc_expr ** sp.Rational(1, 3)) == 0
 
-    # Surface-shell inflation theorem: N_app = N_core * (1 + alpha * N_core^(-1/3))^3
-    # Fit gamma_app from c_s_app * N_app^(2/3) = c_s_true * N_core^(2/3) at critical size?
-    # Better: matching barrier at fixed dmu: dG*_app = (1/2)*dmu*N_app vs (1/2)*dmu*N_core,
-    # and matching CNT surface coefficient: gamma_app / gamma_true = (N_app / N_core)^(1/3).
+    # Surface-shell relabelling invariance & apparent-gamma bias:
+    # Relabelling the same physical critical cluster by a strictly monotone map
+    # n' = phi(n) = n * (1 + alpha * n^(-1/3))^3 preserves G_tilde(n') = G(phi^-1(n')),
+    # so the true barrier height max_{n'} G_tilde(n') = max_n G(n) and true rate J are
+    # INVARIANT (delta dG* = 0, delta log10 J = 0). Apparent gamma_app / gamma_true
+    # inflates by (N_app / N_core)^(1/3) ONLY when fitting N_app to fixed-bulk-dmu CNT
+    # (Reinhardt & Doye 2012, arXiv:1109.6837, Sec. III.A [III.1], pp. 6-7).
     N_c, alpha = sp.symbols("N_c alpha", positive=True)
     N_app = N_c * (1 + alpha * N_c ** sp.Rational(-1, 3)) ** 3
     gamma_ratio_cnt = sp.simplify((N_app / N_c) ** sp.Rational(1, 3))
     dG_ratio_cnt = sp.simplify(N_app / N_c)
     assert sp.simplify(gamma_ratio_cnt - (1 + alpha * N_c ** sp.Rational(-1, 3))) == 0
+    # Verify exact stationarity and barrier-height invariance under N_app^(1/3) = n^(1/3) + alpha:
+    d_Napp_d_Nc = sp.simplify(sp.diff(N_app, N_c))
+    assert sp.simplify(d_Napp_d_Nc - (1 + alpha * N_c ** sp.Rational(-1, 3)) ** 2) == 0
+    xp = sp.symbols("xp", positive=True)
+    # Inverse map: n(xp) = (xp - alpha)^3, so G_tilde(xp) = G_cnt((xp - alpha)^3)
+    G_tilde_xp = -dmu * (xp - alpha) ** 3 + c_s * (xp - alpha) ** 2
+    dG_tilde_dxp = sp.factor(sp.diff(G_tilde_xp, xp))
+    # Critical root with xp > alpha is xp_c = nc^(1/3) + alpha
+    xp_c = sp.simplify(nc_expr ** sp.Rational(1, 3) + alpha)
+    assert sp.simplify(dG_tilde_dxp.subs(xp, xp_c)) == 0
+    assert sp.simplify(G_tilde_xp.subs(xp, xp_c) - dG_star) == 0
 
     # Extreme-value P(n_max) vs single-cluster P_1(n) (Auer & Frenkel):
     # P(n_max = n) = (1 - P_gt)^N - (1 - P_gt - p_n)^N
@@ -99,6 +113,7 @@ def main() -> None:
 
     gamma_table = []
     for label, g_mJ in [
+        ("RD12_LiOP_unconstrained", "20.8"),
         ("RD12_Ih_fit", "22.9"),
         ("RD12_TIP4P_ref", "24.0"),
         ("RD12_FG_fit", "26.2"),
@@ -241,6 +256,8 @@ def main() -> None:
             "curvature_envelope_deriv": str(dGstar_dz_0),
             "surface_shell_gamma_ratio": str(gamma_ratio_cnt),
             "surface_shell_dG_ratio": str(dG_ratio_cnt),
+            "surface_shell_dNapp_dNcore": str(d_Napp_d_Nc),
+            "relabeling_strictly_monotone_exact": True,
             "extreme_value_first_order": str(coeff_1),
             "extreme_value_second_order": str(coeff_2),
         },
@@ -264,7 +281,57 @@ def main() -> None:
             "alpha_114_to_200": float(alpha_114),
             "gamma_Ih_22p9_inflated_mJ_m2": float(gamma_infl_Ih),
             "gamma_FG_26p2_inflated_mJ_m2": float(gamma_infl_FG),
-            "note": "R&D12 empirical Li-OP fixed-dmu fit gave 34.9 mJ/m^2 vs Li11 31.01 mJ/m^2.",
+            "note": (
+                "Relabelling the same critical cluster (85->150, 114->200) does NOT by itself "
+                "change the barrier height or nucleation rate; it only inflates the apparent "
+                "gamma_app if fitted to CNT at fixed bulk dmu (see rd12_li_op_comparison)."
+            ),
+        },
+        "relabeling_invariance": {
+            "barrier_invariant_exact": True,
+            "true_rate_shift_decades": 0.0,
+            "cnt_misapplication_85_to_150_kBT": float(flint.arb("0.5") * dmu_220_kT * (flint.arb(150) - flint.arb(85))),
+            "cnt_misapplication_114_to_200_kBT": float(flint.arb("0.5") * dmu_220_kT * (flint.arb(200) - flint.arb(114))),
+            "wca_vus_tableI_op_independence_kBT": {
+                "xi_c_values": [6, 7, 8],
+                "nc_values": [203, 170, 147],
+                "dG_CNT_kBT": [41.6, 34.9, 30.1],
+                "dG_VUS_NPT_kBT": [30.6, 30.6, 29.9],
+                "dG_VUS_NVE_kBT": [31.1, 30.8, 31.1],
+                "source": "Gispen et al. (2024) arXiv:2402.13892 Table I rows I-III (WCA benchmark)",
+            },
+            "note": (
+                "Under any strictly monotone relabelling n' = phi(n) (proven dN_app/dN_c = (1+alpha*N_c^(-1/3))^2 > 0), "
+                "G_tilde(n') = G(phi^-1(n')) preserves the barrier peak and true rate identically (0 dec). "
+                "Multi-decade shifts arise only when plugging an inflated n_c into fixed-bulk-dmu CNT (dG* = n_c*|dmu|/2), "
+                "not from relabelling alone. No 220 K mW two-definition direct rate calculation is performed here."
+            ),
+        },
+        "rd12_li_op_comparison": {
+            "source": "Reinhardt & Doye (2012), arXiv:1109.6837, Sec. III.A (Sec. III.1), p. 7 (PNG verified)",
+            "configs_evaluated": "~60,000 independent US configurations weighted by Fig. 2 free energies",
+            "fit_form": "dG(N)/kBT = t1*N + t2*N^(2/3) + t3*N^(1/3) + t4",
+            "fixed_dmu_fit": {
+                "t1_fixed_to_bulk_dmu_220K": True,
+                "gamma_mJ_m2": 34.9,
+                "t3": -8.9,
+                "t4": -0.04,
+                "caveat": (
+                    "Reinhardt & Doye explicitly caveat that |t3| = 8.9 is much larger than with their own OP "
+                    "(Ih fit: t3 = 0.84), and because t3 does not appear in standard CNT, this fixed-dmu fit "
+                    "(34.9 mJ/m^2) may not be the best fit to the data."
+                ),
+            },
+            "unconstrained_4param_fit": {
+                "dmu_kB_K": 81.52,
+                "gamma_mJ_m2": 20.8,
+                "t3": 0.28,
+                "note": (
+                    "Fitting all four t_i parameters gives a much better fit to CNT, yielding lower apparent "
+                    "dmu/kB ~ 81.52 K and gamma ~ 20.8 mJ/m^2 (t3 = 0.28) because Li et al.'s generous OP "
+                    "includes liquid-like surface particles."
+                ),
+            },
         },
         "extreme_value_Pmax_shift": ev_shifts,
         "rd12_t2_345_check": {

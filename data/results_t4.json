@@ -143,6 +143,7 @@
   "kinetic_prefactor_J0_audit": [
     {
       "source": "Reinhardt & Doye (2012) Ih-seed",
+      "method_family": "umbrella_sampling",
       "T_K": 220.0,
       "rho_liq_m3": 3.3e+28,
       "Z": 0.01854723699099141,
@@ -156,6 +157,7 @@
     },
     {
       "source": "Russo et al. (2014) [via Espinosa14 Tab IV]",
+      "method_family": "umbrella_sampling",
       "T_K": 215.1,
       "rho_liq_m3": 3.3e+28,
       "Z": 0.018,
@@ -169,6 +171,7 @@
     },
     {
       "source": "Russo et al. (2014) [via Espinosa14 Tab IV]",
+      "method_family": "umbrella_sampling",
       "T_K": 225.0,
       "rho_liq_m3": 3.3e+28,
       "Z": 0.0115,
@@ -182,6 +185,7 @@
     },
     {
       "source": "Russo et al. (2014) [via Espinosa14 Tab IV]",
+      "method_family": "umbrella_sampling",
       "T_K": 235.0,
       "rho_liq_m3": 3.3e+28,
       "Z": 0.0077,
@@ -195,6 +199,7 @@
     },
     {
       "source": "Espinosa et al. (2014) Tab IV",
+      "method_family": "seeding",
       "T_K": 215.1,
       "rho_liq_m3": 3.3e+28,
       "Z": 0.016,
@@ -208,6 +213,7 @@
     },
     {
       "source": "Espinosa et al. (2014) Tab IV",
+      "method_family": "seeding",
       "T_K": 225.0,
       "rho_liq_m3": 3.3e+28,
       "Z": 0.0109,
@@ -221,6 +227,7 @@
     },
     {
       "source": "Espinosa et al. (2014) Tab IV",
+      "method_family": "seeding",
       "T_K": 235.0,
       "rho_liq_m3": 3.3e+28,
       "Z": 0.007,
@@ -234,6 +241,7 @@
     },
     {
       "source": "Gispen et al. (2024) VUS fixed J0",
+      "method_family": "fixed_input_avg_Russo14",
       "T_K": 225.0,
       "rho_liq_m3": null,
       "Z": null,
@@ -247,6 +255,7 @@
     },
     {
       "source": "Cheng et al. (2018) Tab I mixed",
+      "method_family": "umbrella_sampling_GDS",
       "T_K": 240.0,
       "rho_liq_m3": 3.356831151393085e+28,
       "Z": 0.004,
@@ -260,6 +269,7 @@
     },
     {
       "source": "Cheng et al. (2018) Tab I Ih",
+      "method_family": "umbrella_sampling_GDS",
       "T_K": 240.0,
       "rho_liq_m3": 3.356831151393085e+28,
       "Z": 0.003,
@@ -273,9 +283,15 @@
     }
   ],
   "kinetic_prefactor_summary": {
+    "total_entries": 10,
+    "ffs_entry_count": 0,
+    "fixed_input_count": 1,
+    "non_ffs_computed_count": 9,
     "min_log10_J0": 39.48017200622428,
     "max_log10_J0": 40.07710252298609,
     "full_span_decades": 0.5969305167618089,
-    "max_J0_over_min_J0": 3.9530337000000304
+    "max_J0_over_min_J0": 3.9530337000000304,
+    "rules_out_J0_for_ffs_vs_us": false,
+    "scope_note": "All 10 entries come from US, seeding, or US/GDS studies (plus 1 fixed input value 5e39 m^-3 s^-1 in Gispen et al. 2024 averaging Russo et al. 2014); 0 come from FFS. FFS reports R = Phi_0 * prod P(lambda_{i+1}|lambda_i) without separating J_0 from exp(-dG*/kBT), and Phi_0 (~1e36 m^-3 s^-1 at lambda_0=9..11) is not J_0. Therefore this 0.597-decade spread shows internal consistency among non-FFS mW estimates only and does NOT rule out J_0/kinetic differences between FFS and US."
   }
 }

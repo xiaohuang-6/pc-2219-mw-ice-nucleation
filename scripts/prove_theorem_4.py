@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Theorem 4: Exact 2-channel master-equation invariance (testing Reinhardt &
 Doye 2012's greedy path-selection hypothesis), finite-sample channel-extinction
-probability, and universal mW kinetic prefactor J_0 = Z * rho_liq * f+ audit.
+probability, and mW kinetic prefactor J_0 = Z * rho_liq * f+ audit across
+non-FFS (US, seeding, VUS/CNT) primary estimates.
 """
 from __future__ import annotations
 
@@ -89,38 +90,42 @@ def main() -> None:
         row["M_min_95pct_arb_bounds"] = arb_bounds(M_min_95)
         extinction_table.append(row)
 
-    # 4. Universal mW kinetic prefactor J_0 = Z * rho_liq * f+ audit across primary sources
+    # 4. mW kinetic prefactor J_0 = Z * rho_liq * f+ audit across primary sources
+    # IMPORTANT: None of these 10 entries comes from a forward-flux (FFS) calculation.
+    # They are from umbrella-sampling, seeding, and CNT/VUS-based studies (with Gispen24
+    # using a fixed input value averaging Russo14). Thus this spread does NOT test
+    # whether FFS and US agree on kinetics and does NOT rule out J_0 for FFS vs US.
     # Note: Cheng 2018 Table I reports v_l = 29.79 A^3 -> rho_liq = 1/v_l = 3.3568e28 m^-3
     rho_rd = flint.arb("3.3e28")
     rho_ch = flint.arb(1) / flint.arb("29.79e-30")
     j0_rows = [
-        {"source": "Reinhardt & Doye (2012) Ih-seed", "T_K": 220.0, "rho_liq_m3": float(rho_rd),
+        {"source": "Reinhardt & Doye (2012) Ih-seed", "method_family": "umbrella_sampling", "T_K": 220.0, "rho_liq_m3": float(rho_rd),
          "Z": float(flint.arb("0.000344").sqrt()), "f_plus_s1": 1.175e13,
          "J0": float(flint.arb("0.000344").sqrt() * rho_rd * flint.arb("1.175e13"))},
-        {"source": "Russo et al. (2014) [via Espinosa14 Tab IV]", "T_K": 215.1, "rho_liq_m3": float(rho_rd),
+        {"source": "Russo et al. (2014) [via Espinosa14 Tab IV]", "method_family": "umbrella_sampling", "T_K": 215.1, "rho_liq_m3": float(rho_rd),
          "Z": 0.018, "f_plus_s1": 0.8e13,
          "J0": float(flint.arb("0.018") * rho_rd * flint.arb("0.8e13"))},
-        {"source": "Russo et al. (2014) [via Espinosa14 Tab IV]", "T_K": 225.0, "rho_liq_m3": float(rho_rd),
+        {"source": "Russo et al. (2014) [via Espinosa14 Tab IV]", "method_family": "umbrella_sampling", "T_K": 225.0, "rho_liq_m3": float(rho_rd),
          "Z": 0.0115, "f_plus_s1": 2.6e13,
          "J0": float(flint.arb("0.0115") * rho_rd * flint.arb("2.6e13"))},
-        {"source": "Russo et al. (2014) [via Espinosa14 Tab IV]", "T_K": 235.0, "rho_liq_m3": float(rho_rd),
+        {"source": "Russo et al. (2014) [via Espinosa14 Tab IV]", "method_family": "umbrella_sampling", "T_K": 235.0, "rho_liq_m3": float(rho_rd),
          "Z": 0.0077, "f_plus_s1": 4.7e13,
          "J0": float(flint.arb("0.0077") * rho_rd * flint.arb("4.7e13"))},
-        {"source": "Espinosa et al. (2014) Tab IV", "T_K": 215.1, "rho_liq_m3": float(rho_rd),
+        {"source": "Espinosa et al. (2014) Tab IV", "method_family": "seeding", "T_K": 215.1, "rho_liq_m3": float(rho_rd),
          "Z": 0.016, "f_plus_s1": 1.0e13,
          "J0": float(flint.arb("0.016") * rho_rd * flint.arb("1.0e13"))},
-        {"source": "Espinosa et al. (2014) Tab IV", "T_K": 225.0, "rho_liq_m3": float(rho_rd),
+        {"source": "Espinosa et al. (2014) Tab IV", "method_family": "seeding", "T_K": 225.0, "rho_liq_m3": float(rho_rd),
          "Z": 0.0109, "f_plus_s1": 2.0e13,
          "J0": float(flint.arb("0.0109") * rho_rd * flint.arb("2.0e13"))},
-        {"source": "Espinosa et al. (2014) Tab IV", "T_K": 235.0, "rho_liq_m3": float(rho_rd),
+        {"source": "Espinosa et al. (2014) Tab IV", "method_family": "seeding", "T_K": 235.0, "rho_liq_m3": float(rho_rd),
          "Z": 0.0070, "f_plus_s1": 4.1e13,
          "J0": float(flint.arb("0.0070") * rho_rd * flint.arb("4.1e13"))},
-        {"source": "Gispen et al. (2024) VUS fixed J0", "T_K": 225.0, "rho_liq_m3": None,
+        {"source": "Gispen et al. (2024) VUS fixed J0", "method_family": "fixed_input_avg_Russo14", "T_K": 225.0, "rho_liq_m3": None,
          "Z": None, "f_plus_s1": None, "J0": 5.0e39},
-        {"source": "Cheng et al. (2018) Tab I mixed", "T_K": 240.0, "rho_liq_m3": float(rho_ch),
+        {"source": "Cheng et al. (2018) Tab I mixed", "method_family": "umbrella_sampling_GDS", "T_K": 240.0, "rho_liq_m3": float(rho_ch),
          "Z": 0.004, "f_plus_s1": 3.0e13,
          "J0": float(flint.arb("0.004") * rho_ch * flint.arb("3.0e13"))},
-        {"source": "Cheng et al. (2018) Tab I Ih", "T_K": 240.0, "rho_liq_m3": float(rho_ch),
+        {"source": "Cheng et al. (2018) Tab I Ih", "method_family": "umbrella_sampling_GDS", "T_K": 240.0, "rho_liq_m3": float(rho_ch),
          "Z": 0.003, "f_plus_s1": 3.0e13,
          "J0": float(flint.arb("0.003") * rho_ch * flint.arb("3.0e13"))},
     ]
@@ -157,10 +162,23 @@ def main() -> None:
         "finite_sample_channel_extinction": extinction_table,
         "kinetic_prefactor_J0_audit": j0_rows,
         "kinetic_prefactor_summary": {
+            "total_entries": len(j0_rows),
+            "ffs_entry_count": 0,
+            "fixed_input_count": sum(1 for r in j0_rows if r["method_family"] == "fixed_input_avg_Russo14"),
+            "non_ffs_computed_count": sum(1 for r in j0_rows if r["method_family"] != "fixed_input_avg_Russo14"),
             "min_log10_J0": min(log10_j0_vals),
             "max_log10_J0": max(log10_j0_vals),
             "full_span_decades": j0_span_decades,
             "max_J0_over_min_J0": float(flint.arb(10) ** flint.arb(str(j0_span_decades))),
+            "rules_out_J0_for_ffs_vs_us": False,
+            "scope_note": (
+                "All 10 entries come from US, seeding, or US/GDS studies (plus 1 fixed input value "
+                "5e39 m^-3 s^-1 in Gispen et al. 2024 averaging Russo et al. 2014); 0 come from FFS. "
+                "FFS reports R = Phi_0 * prod P(lambda_{i+1}|lambda_i) without separating J_0 from "
+                "exp(-dG*/kBT), and Phi_0 (~1e36 m^-3 s^-1 at lambda_0=9..11) is not J_0. Therefore "
+                "this 0.597-decade spread shows internal consistency among non-FFS mW estimates only "
+                "and does NOT rule out J_0/kinetic differences between FFS and US."
+            ),
         },
     }
     out = os.path.join(DATA, "results_t4.json")
@@ -170,7 +188,7 @@ def main() -> None:
     print(
         f"T4 OK: J_fast/J_norel={result['numerical_2channel_crosscheck']['ratio_J_fast_over_J_norel']:.3f}, "
         f"dG_early=5.5 P_ext(M=1000)={extinction_table[3]['P_ext_M1000']:.4f}, "
-        f"J0 full span={j0_span_decades:.3f} dec ({result['kinetic_prefactor_summary']['min_log10_J0']:.3f}..{result['kinetic_prefactor_summary']['max_log10_J0']:.3f})"
+        f"non-FFS J0 span={j0_span_decades:.3f} dec ({result['kinetic_prefactor_summary']['min_log10_J0']:.3f}..{result['kinetic_prefactor_summary']['max_log10_J0']:.3f}, 0 FFS entries)"
     )
 
 

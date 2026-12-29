@@ -163,7 +163,7 @@
     {
       "source": "https://arxiv.org/abs/1109.6837",
       "ref": "Reinhardt & Doye (2012), J. Chem. Phys. 136, 054501 (DOI: 10.1063/1.3677192)",
-      "scope": "PDF opened; pages 4 and 9 visually inspected via Ghostscript PNG to confirm Z^2 notation and Fig. 2."
+      "scope": "PDF opened; pp. 4, 7, 9 visually inspected via Ghostscript PNG to confirm Z^2 notation, Sec. III.A (III.1) Li-OP fits (34.9 mJ/m^2 fixed-dmu caveat vs 20.8 mJ/m^2 unconstrained), and Fig. 2."
     },
     {
       "source": "https://arxiv.org/abs/1306.5123",

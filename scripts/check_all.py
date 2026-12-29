@@ -4,8 +4,9 @@ and umbrella-sampling ice nucleation rates in mW water").
 
 Supports:
   - default: validate committed data/*.json, compile and execute C++17
-    crosscheck.cpp (-std=c++17 -O2 -Wall -Wextra -Werror), run 28 adversarial
-    tamper tests (math/physics + audit + MC + Arb intervals + SHA-256 manifest),
+    crosscheck.cpp (-std=c++17 -O2 -Wall -Wextra -Werror), run 33 adversarial
+    tamper tests (math/physics + audit + MC + Arb intervals + revision-1
+    withdrawal invariants + SHA-256 manifest),
     verify PYC_COUNT=0, and verify manifest.json SHA-256 digests.
   - --recompute: rerun T1-T5, audit_literature.py, and crosscheck.cpp first.
   - --skip-manifest: skip manifest verification (used during --recompute passes).
@@ -115,6 +116,12 @@ def validate_all(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc:
     v220 = d2["vus_interpolated_220K"]
     assert 25.0 < v220["dG_star_kBT"] < 38.0
     check_arb_bounds(v220["dG_star_kBT_arb_bounds"], v220["dG_star_kBT"], "T2 VUS 220K")
+    assert d2["symbolic_proofs"]["relabeling_strictly_monotone_exact"] is True
+    ri = d2["relabeling_invariance"]
+    assert ri["barrier_invariant_exact"] is True and ri["true_rate_shift_decades"] == 0.0
+    li_op = d2["rd12_li_op_comparison"]
+    assert li_op["fixed_dmu_fit"]["gamma_mJ_m2"] == 34.9
+    assert li_op["unconstrained_4param_fit"]["gamma_mJ_m2"] == 20.8
     for r in d2["cnt_220K_gamma_sweep"]:
         check_arb_bounds(r["dG_star_kBT_arb_bounds"], r["dG_star_kBT"], f"T2 sweep {r['label']}")
 
@@ -136,7 +143,10 @@ def validate_all(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc:
     assert n4["J_norel_kr0"] > max(n4["J1_only"], n4["J2_only"])
     j0s = d4["kinetic_prefactor_summary"]
     assert j0s["full_span_decades"] < 0.6
+    assert j0s["ffs_entry_count"] == 0
+    assert j0s["rules_out_J0_for_ffs_vs_us"] is False
     for r in d4["kinetic_prefactor_J0_audit"]:
+        assert "ffs" not in r["method_family"].lower()
         check_arb_bounds(r["log10_J0_arb_bounds"], r["log10_J0"], f"T4 J0 {r['source']}")
     ext55 = d4["finite_sample_channel_extinction"][3]
     assert ext55["dG_early_kBT"] == 5.5 and ext55["P_ext_M1000"] < 0.02
@@ -150,7 +160,9 @@ def validate_all(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc:
     assert len(d5["discrepancy_budget"]) == 7
     statuses = {b["status"] for b in d5["discrepancy_budget"]}
     assert "unverified_hypothesis_no_raw_RD12_code" in statuses
-    assert "ruled_out_as_dominant_cause" in statuses
+    assert "withdrawn_not_established_for_ffs_vs_us_zero_ffs_J0" in statuses
+    assert "withdrawn_no_220K_two_definition_rate_calc" in statuses
+    assert "ruled_out_as_dominant_cause" not in statuses
     for name, fit in d5["cnt_wls_fits"].items():
         assert fit["dof"] == fit["n_points"] - 2 >= 1
         assert fit["chi2"] >= 0.0
@@ -264,7 +276,12 @@ def run_tamper_tests(d1, d2, d3, d4, d5, da, dc) -> int:
     expect_reject("CPP_T3_empty_move_injected", lambda a1, a2, a3, a4, a5, aa, ac: ac["t3"].__setitem__("mh_empty_moves", 5))
     expect_reject("CPP_T5_residual_injected", lambda a1, a2, a3, a4, a5, aa, ac: ac["t5"].__setitem__("HA2018_jFFS_pred_220K", 99.0))
 
-    # 28th test: SHA-256 manifest tamper rejection on a temporary copy
+    expect_reject("T2_relabel_nonzero_rate_shift", lambda a1, a2, *_: a2["relabeling_invariance"].__setitem__("true_rate_shift_decades", 2.0))
+    expect_reject("T2_li_op_missing_20p8", lambda a1, a2, *_: a2["rd12_li_op_comparison"]["unconstrained_4param_fit"].__setitem__("gamma_mJ_m2", 34.9))
+    expect_reject("T4_ffs_claim_overstated", lambda a1, a2, a3, a4, *_: a4["kinetic_prefactor_summary"].__setitem__("rules_out_J0_for_ffs_vs_us", True))
+    expect_reject("T5_j0_falsely_ruled_out", lambda a1, a2, a3, a4, a5, *_: a5["discrepancy_budget"][5].__setitem__("status", "ruled_out_as_dominant_cause"))
+    expect_reject("T5_cluster_def_falsely_established", lambda a1, a2, a3, a4, a5, *_: a5["discrepancy_budget"][1].__setitem__("status", "established_theory_and_primary_data"))
+    # 33rd test: SHA-256 manifest tamper rejection on a temporary copy
     with tempfile.TemporaryDirectory() as td:
         tmp_data = os.path.join(td, "sample.json")
         with open(tmp_data, "w", encoding="utf-8") as f:

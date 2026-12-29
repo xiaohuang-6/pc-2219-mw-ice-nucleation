@@ -28,3 +28,15 @@ Card source: Sosso, Chen, Cox, Fitzner, Pedevilla, Zen, and Michaelides, *Crysta
    - Slurm job `64088424` (`17s`) hit `INDIVIDUAL_FAIL=0` across all 6 Python scripts (`T1`–`T5`, `audit_literature.py`: `12` checked, `6` flagged, `22` manual), `crosscheck.cpp` (`-Werror`), and `build_manifest.py`; caught 1-line `check_all.py` key typo (`J_with_kr_over_J_norel` -> `J_with_kr_0p05`) and tightened `AUD-09` note (`-1.436 kBT`, `1.96%`, replacing draft `0.3 kBT`).
    - Finalized `proof.md`, `README.md`, `log.md`, and `trace/events.jsonl` with verbatim certified values and honest `chi2/dof=23.30` caveat for `HA2018_jFFS` `240 K` extrapolation.
    - Slurm job `64088618` (`COMPLETED 0:0`, `15s`) achieved `RUN_ALL=PASS`: `MANIFEST_VERIFIED=23 files`, `CPP17_RESIDUALS T1=0.00e+00 T2=0.00e+00 T3=5.55e-17 T4=3.47e-18 T5=3.55e-15`, `AUDIT checked=12 flagged=6 manual=22`, `TAMPER_TESTS_REJECTED=28/28`, `PYC_COUNT=0`, `CHECK_ALL=PASS`.
+
+## 2026-12-29 (Revision 1 — Reviewer feedback on Issue #12258)
+
+4. **Point 1 — Withdrew `J_0` FFS-vs-US exclusion claim:**
+   - Tagged all 10 `J_0` entries in `scripts/prove_theorem_4.py` with explicit `method_family` (`umbrella_sampling`, `seeding`, `fixed_input_avg_Russo14`, `umbrella_sampling_GDS`): `ffs_entry_count = 0`, `fixed_input_count = 1`, `rules_out_J0_for_ffs_vs_us = false`.
+   - Withdrew `"ruled out as a dominant cause"` in `proof.md` Section 4.2, `README.md`, `scripts/prove_theorem_5.py` budget row (`status: "withdrawn_not_established_for_ffs_vs_us_zero_ffs_J0"`), and `issue-2219.md`, clarifying that FFS computes `R = Phi_0 * prod P` without factoring out `J_0 = Z * rho_liq * f+` (and `Phi_0 ~ 1e36` at `lambda_0=9..11` is not `J_0`).
+
+5. **Point 2 — Withdrew `220 K` cluster-definition `~1–4` dec budget entry; credited R&D12 Sec. III.A (III.1) p. 7:**
+   - Visually verified `arXiv:1109.6837` p. 7 via Ghostscript PNG (`~60,000` US configurations weighted by Fig. 2; fixed-`dmu` fit `gamma = 34.9 mJ/m^2`, `t_3 = -8.9`, `t_4 = -0.04` with explicit caveat that it may not be the best fit; unconstrained 4-parameter fit `dmu/k_B ~ 81.52 K`, `gamma = 20.8 mJ/m^2`, `t_3 = 0.28`).
+   - Added non-tautological SymPy relabelling-invariance proof (`N_app^(1/3) = n^(1/3) + alpha`, `dN_app/dN_c > 0`, `G_tilde(x'_c) - dG* = 0`), `20.8 mJ/m^2` row in `cnt_220K_gamma_sweep` (`n_c=64.72`, `dG*=17.356 kBT`, `log10 J=32.320`), `relabeling_invariance` (incl. WCA Table I rows I–III), and `rd12_li_op_comparison` in `scripts/prove_theorem_2.py`.
+   - Reclassified `scripts/prove_theorem_5.py` budget row 2 to `status: "withdrawn_no_220K_two_definition_rate_calc"` (`0` dec from pure relabelling `85->150`, `114->200`), updated `scripts/audit_literature.py` scope note for `1109.6837`, and added 5 new tamper tests in `scripts/check_all.py` (`33/33` total).
+   - Slurm recompute (`64130946` packed on `-q debug` mega-job `64131302`, `RC=0`, `15s`) passed `INDIVIDUAL_FAIL=0`, `CPP17_RESIDUALS T1=0.00e+00 T2=0.00e+00 T3=5.55e-17 T4=3.47e-18 T5=3.55e-15`, `AUDIT checked=12 flagged=6 manual=22`, `TAMPER_TESTS_REJECTED=33/33`, `PYC_COUNT=0`, `RUN_ALL=PASS`.

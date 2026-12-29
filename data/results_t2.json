@@ -13,10 +13,28 @@
     "curvature_envelope_deriv": "4*6**(1/3)*pi**(2/3)*gamma**2/(dmu*rhos**(4/3))",
     "surface_shell_gamma_ratio": "1 + alpha/N_c**(1/3)",
     "surface_shell_dG_ratio": "(N_c**(1/3) + alpha)**3/N_c",
+    "surface_shell_dNapp_dNcore": "(N_c**(1/3) + alpha)**2/N_c**(2/3)",
+    "relabeling_strictly_monotone_exact": true,
     "extreme_value_first_order": "N_sys*p_n",
     "extreme_value_second_order": "N_sys*p_n*(-2*N_sys*P_gt - N_sys*p_n + 2*P_gt + p_n)/2"
   },
   "cnt_220K_gamma_sweep": [
+    {
+      "label": "RD12_LiOP_unconstrained",
+      "gamma_mJ_m2": 20.8,
+      "n_c": 64.71872962264288,
+      "dG_star_kBT": 17.356386580617865,
+      "dG_star_kBT_arb_bounds": [
+        "[17.35638658061786390756524 +/- 1.35e-24]",
+        "[17.35638658061786390756524 +/- 1.35e-24]"
+      ],
+      "Z": 0.020968342884353917,
+      "log10_J_m3_s": 32.31954957868928,
+      "log10_J_arb_bounds": [
+        "[32.31954957868928069480398 +/- 1.61e-24]",
+        "[32.31954957868928069480398 +/- 1.61e-24]"
+      ]
+    },
     {
       "label": "RD12_Ih_fit",
       "gamma_mJ_m2": 22.9,
@@ -177,7 +195,60 @@
     "alpha_114_to_200": 0.9992278905858528,
     "gamma_Ih_22p9_inflated_mJ_m2": 27.673213484225148,
     "gamma_FG_26p2_inflated_mJ_m2": 31.599218317056533,
-    "note": "R&D12 empirical Li-OP fixed-dmu fit gave 34.9 mJ/m^2 vs Li11 31.01 mJ/m^2."
+    "note": "Relabelling the same critical cluster (85->150, 114->200) does NOT by itself change the barrier height or nucleation rate; it only inflates the apparent gamma_app if fitted to CNT at fixed bulk dmu (see rd12_li_op_comparison)."
+  },
+  "relabeling_invariance": {
+    "barrier_invariant_exact": true,
+    "true_rate_shift_decades": 0.0,
+    "cnt_misapplication_85_to_150_kBT": 17.431818181818183,
+    "cnt_misapplication_114_to_200_kBT": 23.063636363636363,
+    "wca_vus_tableI_op_independence_kBT": {
+      "xi_c_values": [
+        6,
+        7,
+        8
+      ],
+      "nc_values": [
+        203,
+        170,
+        147
+      ],
+      "dG_CNT_kBT": [
+        41.6,
+        34.9,
+        30.1
+      ],
+      "dG_VUS_NPT_kBT": [
+        30.6,
+        30.6,
+        29.9
+      ],
+      "dG_VUS_NVE_kBT": [
+        31.1,
+        30.8,
+        31.1
+      ],
+      "source": "Gispen et al. (2024) arXiv:2402.13892 Table I rows I-III (WCA benchmark)"
+    },
+    "note": "Under any strictly monotone relabelling n' = phi(n) (proven dN_app/dN_c = (1+alpha*N_c^(-1/3))^2 > 0), G_tilde(n') = G(phi^-1(n')) preserves the barrier peak and true rate identically (0 dec). Multi-decade shifts arise only when plugging an inflated n_c into fixed-bulk-dmu CNT (dG* = n_c*|dmu|/2), not from relabelling alone. No 220 K mW two-definition direct rate calculation is performed here."
+  },
+  "rd12_li_op_comparison": {
+    "source": "Reinhardt & Doye (2012), arXiv:1109.6837, Sec. III.A (Sec. III.1), p. 7 (PNG verified)",
+    "configs_evaluated": "~60,000 independent US configurations weighted by Fig. 2 free energies",
+    "fit_form": "dG(N)/kBT = t1*N + t2*N^(2/3) + t3*N^(1/3) + t4",
+    "fixed_dmu_fit": {
+      "t1_fixed_to_bulk_dmu_220K": true,
+      "gamma_mJ_m2": 34.9,
+      "t3": -8.9,
+      "t4": -0.04,
+      "caveat": "Reinhardt & Doye explicitly caveat that |t3| = 8.9 is much larger than with their own OP (Ih fit: t3 = 0.84), and because t3 does not appear in standard CNT, this fixed-dmu fit (34.9 mJ/m^2) may not be the best fit to the data."
+    },
+    "unconstrained_4param_fit": {
+      "dmu_kB_K": 81.52,
+      "gamma_mJ_m2": 20.8,
+      "t3": 0.28,
+      "note": "Fitting all four t_i parameters gives a much better fit to CNT, yielding lower apparent dmu/kB ~ 81.52 K and gamma ~ 20.8 mJ/m^2 (t3 = 0.28) because Li et al.'s generous OP includes liquid-like surface particles."
+    }
   },
   "extreme_value_Pmax_shift": [
     {
